@@ -1,7 +1,4 @@
 
-# ==========================================
-# 1. IMPORT LIBRARIES
-# ==========================================
 
 import pandas as pd
 import re
@@ -20,9 +17,7 @@ from sklearn.metrics import (
 )
 
 
-# ==========================================
-# 2. CREATE LABELED EMAIL DATASET
-# ==========================================
+
 
 data = {
     "message": [
@@ -172,9 +167,6 @@ print("\nClass Distribution:")
 print(df["label"].value_counts())
 
 
-# ==========================================
-# 3. EXPLORE AND CLEAN TEXT
-# ==========================================
 
 print("\nMissing Values:")
 print(df.isnull().sum())
@@ -208,9 +200,7 @@ print("\nCleaned Messages:")
 print(df[["message", "clean_message"]].head(10))
 
 
-# ==========================================
-# 4. CONVERT TEXT TO NUMERICAL FEATURES
-# ==========================================
+
 
 vectorizer = CountVectorizer()
 
@@ -225,9 +215,7 @@ print("\nNumerical Features:")
 print(X.toarray())
 
 
-# ==========================================
-# 5. SPLIT DATASET
-# ==========================================
+
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -241,9 +229,7 @@ print("\nTraining Samples:", X_train.shape[0])
 print("Testing Samples:", X_test.shape[0])
 
 
-# ==========================================
-# 6. TRAIN NAIVE BAYES MODEL
-# ==========================================
+
 
 model = MultinomialNB(alpha=1.0)
 
@@ -252,9 +238,7 @@ model.fit(X_train, y_train)
 print("\nModel Training Completed!")
 
 
-# ==========================================
-# 7. MAKE PREDICTIONS
-# ==========================================
+
 
 predictions = model.predict(X_test)
 
@@ -262,9 +246,7 @@ print("\nPredictions:", predictions)
 print("Actual Values:", y_test.values)
 
 
-# ==========================================
-# 8. EVALUATE MODEL
-# ==========================================
+
 
 accuracy = accuracy_score(y_test, predictions)
 
@@ -316,9 +298,7 @@ print(confusion_matrix(
 ))
 
 
-# ==========================================
-# 9. EXPERIMENT WITH SMOOTHING VALUES
-# ==========================================
+
 
 print("\nSmoothing Experiments:")
 
@@ -349,9 +329,6 @@ for alpha in [0.1, 0.5, 1.0, 2.0, 5.0]:
     )
 
 
-# ==========================================
-# 10. TEST NEW MESSAGES
-# ==========================================
 
 new_messages = [
     "free money win prize",
@@ -394,9 +371,7 @@ for i in range(len(new_messages)):
     )
 
 
-# ==========================================
-# 11. TEST SPELLING VARIATIONS
-# ==========================================
+
 
 spelling_tests = [
     "frree moneey now",
